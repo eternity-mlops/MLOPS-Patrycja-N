@@ -123,11 +123,11 @@ LLAMAFILE_SHA256=TUTAJ_WKLEJ_SUME_SHA256
 ### Rozmiar obrazu (`docker image ls`)
 * **Co to jest / co pokazuje:** lista lokalnych obrazów Docker wraz z ich rozmiarem (`DISK USAGE` / `CONTENT SIZE`), potwierdzająca obecność zbudowanego obrazu `patinara/llamafile-service:1.0`.
 * **Komenda:**
-  ```bash
+  ```bash"
   sudo docker image ls
   ```
-* **Zrzut ekranu / wynik polecenia:**
-![wynik polecenia `sudo docker image ls`.]("C:\Users\biedr\Pictures\Screenshots\dokk1.png")
+* **Zrzut ekranu polecenia:**
+![zadanie3/dokumentacja/Screenshot from 2026-12-04 17-20-26.png](zdj1.png)
 
 ### Nasłuchiwanie na porcie (`ss -tlnp`)
 * **Co to jest / co pokazuje:** lista aktywnych gniazd TCP w stanie nasłuchiwania (`LISTEN`), potwierdzająca, że port `8080` jest powiązany wyłącznie z adresem interfejsu host-only (`192.168.56.101:8080`), a nie ze wszystkimi interfejsami (`0.0.0.0:8080`).
@@ -135,8 +135,8 @@ LLAMAFILE_SHA256=TUTAJ_WKLEJ_SUME_SHA256
   ```bash
   ss -tlnp
   ```
-* **Zrzut ekranu / wynik polecenia:**
-  > Wklej tutaj zrzut ekranu lub wynik polecenia `ss -tlnp`.
+* **Zrzut ekranu polecenia:**
+![alt text](zdj2.png)
 
 ### Status kontenera i healthcheck (`docker compose ps`)
 * **Co to jest / co pokazuje:** bieżący stan kontenera `llamafile-service`, przekierowanie portu `192.168.56.101:8080->8080/tcp` oraz status `healthy` po przejściu testu zdrowia.
@@ -144,8 +144,8 @@ LLAMAFILE_SHA256=TUTAJ_WKLEJ_SUME_SHA256
   ```bash
   sudo docker compose ps
   ```
-* **Zrzut ekranu / wynik polecenia:**
-  > Wklej tutaj zrzut ekranu lub wynik polecenia `sudo docker compose ps`.
+* **Zrzut ekranu  polecenia:**
+![  > Wklej tutaj zrzut ekranu lub wynik polecenia `sudo docker compose ps`.](zdj3.png)
 
 ### Pomiary zasobów i czasu
 * **Zużycie pamięci kontenera (`docker stats`):** `610.5 MiB` (przy widocznym limicie `5 GiB` w `docker stats` oraz `mem_limit: 2g` w `compose.yaml`) — komenda: `sudo docker stats --no-stream llamafile-service`.
@@ -161,7 +161,7 @@ LLAMAFILE_SHA256=TUTAJ_WKLEJ_SUME_SHA256
     -d '{"model":"Qwen3.5-0.8B-Q8_0.gguf","messages":[{"role":"user","content":"Odpowiedz jednym zdaniem: czym jest Docker?"}],"max_tokens":60}'
   ```
 * **Zrzut ekranu / odpowiedź modelu:**
-  > Wklej tutaj zrzut ekranu lub odpowiedź JSON (`"Docker to framework umożliwiający tworzenie, uruchamianie i zarządzanie aplikacjami oraz środowiskami w sposób automatyczny."`).
+![  > Wklej tutaj zrzut ekranu lub odpowiedź JSON (`"Docker to framework umożliwiający tworzenie, uruchamianie i zarządzanie aplikacjami oraz środowiskami w sposób automatyczny."`).](zdj4.png)
 
 ## 5. Porównanie: `systemd` (zadanie 2) vs kontener Docker (zadanie 3)
 
