@@ -1,0 +1,21 @@
+services:
+  llamafile:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LLAMAFILE_URL: ${LLAMAFILE_URL}
+        LLAMAFILE_SHA256: ${LLAMAFILE_SHA256}
+    image: ${IMAGE_NAME}
+    container_name: llamafile-service
+    env_file:
+      - .env
+    environment:
+      PORT: ${PORT:-8080}
+      MODEL_PATH: ${MODEL_PATH:-/app/model.llamafile}
+      THREADS: ${THREADS:-4}
+    ports:
+      - "${HOST_ONLY_IP:-192.168.56.101}:${PORT:-8080}:${PORT:-8080}"
+    restart: unless-stopped
+    mem_limit: ${MEM_LIMIT:-2g}
+    cpus: "${CPU_LIMIT:-2.0}"
